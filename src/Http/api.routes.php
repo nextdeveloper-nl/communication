@@ -7,10 +7,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'AvailableChannels\AvailableChannelsController@index');
                 Route::get('/actions', 'AvailableChannels\AvailableChannelsController@getActions');
 
-                Route::get('{communication_available_channels}/tags ', 'AvailableChannels\AvailableChannelsController@tags');
-                Route::post('{communication_available_channels}/tags ', 'AvailableChannels\AvailableChannelsController@saveTags');
-                Route::get('{communication_available_channels}/addresses ', 'AvailableChannels\AvailableChannelsController@addresses');
-                Route::post('{communication_available_channels}/addresses ', 'AvailableChannels\AvailableChannelsController@saveAddresses');
+                Route::get('{communication_available_channels}/tags', 'AvailableChannels\AvailableChannelsController@tags');
+                Route::post('{communication_available_channels}/tags', 'AvailableChannels\AvailableChannelsController@saveTags');
+                Route::get('{communication_available_channels}/addresses', 'AvailableChannels\AvailableChannelsController@addresses');
+                Route::post('{communication_available_channels}/addresses', 'AvailableChannels\AvailableChannelsController@saveAddresses');
 
                 Route::get('/{communication_available_channels}/{subObjects}', 'AvailableChannels\AvailableChannelsController@relatedObjects');
                 Route::get('/{communication_available_channels}', 'AvailableChannels\AvailableChannelsController@show');
@@ -28,10 +28,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'Channels\ChannelsController@index');
                 Route::get('/actions', 'Channels\ChannelsController@getActions');
 
-                Route::get('{communication_channels}/tags ', 'Channels\ChannelsController@tags');
-                Route::post('{communication_channels}/tags ', 'Channels\ChannelsController@saveTags');
-                Route::get('{communication_channels}/addresses ', 'Channels\ChannelsController@addresses');
-                Route::post('{communication_channels}/addresses ', 'Channels\ChannelsController@saveAddresses');
+                Route::get('{communication_channels}/tags', 'Channels\ChannelsController@tags');
+                Route::post('{communication_channels}/tags', 'Channels\ChannelsController@saveTags');
+                Route::get('{communication_channels}/addresses', 'Channels\ChannelsController@addresses');
+                Route::post('{communication_channels}/addresses', 'Channels\ChannelsController@saveAddresses');
 
                 Route::get('/{communication_channels}/{subObjects}', 'Channels\ChannelsController@relatedObjects');
                 Route::get('/{communication_channels}', 'Channels\ChannelsController@show');
@@ -49,10 +49,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'Accounts\AccountsController@index');
                 Route::get('/actions', 'Accounts\AccountsController@getActions');
 
-                Route::get('{communication_accounts}/tags ', 'Accounts\AccountsController@tags');
-                Route::post('{communication_accounts}/tags ', 'Accounts\AccountsController@saveTags');
-                Route::get('{communication_accounts}/addresses ', 'Accounts\AccountsController@addresses');
-                Route::post('{communication_accounts}/addresses ', 'Accounts\AccountsController@saveAddresses');
+                Route::get('{communication_accounts}/tags', 'Accounts\AccountsController@tags');
+                Route::post('{communication_accounts}/tags', 'Accounts\AccountsController@saveTags');
+                Route::get('{communication_accounts}/addresses', 'Accounts\AccountsController@addresses');
+                Route::post('{communication_accounts}/addresses', 'Accounts\AccountsController@saveAddresses');
 
                 Route::get('/{communication_accounts}/{subObjects}', 'Accounts\AccountsController@relatedObjects');
                 Route::get('/{communication_accounts}', 'Accounts\AccountsController@show');
@@ -70,10 +70,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'SmtpServers\SmtpServersController@index');
                 Route::get('/actions', 'SmtpServers\SmtpServersController@getActions');
 
-                Route::get('{communication_smtp_servers}/tags ', 'SmtpServers\SmtpServersController@tags');
-                Route::post('{communication_smtp_servers}/tags ', 'SmtpServers\SmtpServersController@saveTags');
-                Route::get('{communication_smtp_servers}/addresses ', 'SmtpServers\SmtpServersController@addresses');
-                Route::post('{communication_smtp_servers}/addresses ', 'SmtpServers\SmtpServersController@saveAddresses');
+                Route::get('{communication_smtp_servers}/tags', 'SmtpServers\SmtpServersController@tags');
+                Route::post('{communication_smtp_servers}/tags', 'SmtpServers\SmtpServersController@saveTags');
+                Route::get('{communication_smtp_servers}/addresses', 'SmtpServers\SmtpServersController@addresses');
+                Route::post('{communication_smtp_servers}/addresses', 'SmtpServers\SmtpServersController@saveAddresses');
 
                 Route::get('/{communication_smtp_servers}/{subObjects}', 'SmtpServers\SmtpServersController@relatedObjects');
                 Route::get('/{communication_smtp_servers}', 'SmtpServers\SmtpServersController@show');
@@ -91,10 +91,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'ContactIdentifiers\ContactIdentifiersController@index');
                 Route::get('/actions', 'ContactIdentifiers\ContactIdentifiersController@getActions');
 
-                Route::get('{cci}/tags ', 'ContactIdentifiers\ContactIdentifiersController@tags');
-                Route::post('{cci}/tags ', 'ContactIdentifiers\ContactIdentifiersController@saveTags');
-                Route::get('{cci}/addresses ', 'ContactIdentifiers\ContactIdentifiersController@addresses');
-                Route::post('{cci}/addresses ', 'ContactIdentifiers\ContactIdentifiersController@saveAddresses');
+                Route::get('{cci}/tags', 'ContactIdentifiers\ContactIdentifiersController@tags');
+                Route::post('{cci}/tags', 'ContactIdentifiers\ContactIdentifiersController@saveTags');
+                Route::get('{cci}/addresses', 'ContactIdentifiers\ContactIdentifiersController@addresses');
+                Route::post('{cci}/addresses', 'ContactIdentifiers\ContactIdentifiersController@saveAddresses');
 
                 Route::get('/{cci}/{subObjects}', 'ContactIdentifiers\ContactIdentifiersController@relatedObjects');
                 Route::get('/{cci}', 'ContactIdentifiers\ContactIdentifiersController@show');
@@ -112,10 +112,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'Contacts\ContactsController@index');
                 Route::get('/actions', 'Contacts\ContactsController@getActions');
 
-                Route::get('{communication_contacts}/tags ', 'Contacts\ContactsController@tags');
-                Route::post('{communication_contacts}/tags ', 'Contacts\ContactsController@saveTags');
-                Route::get('{communication_contacts}/addresses ', 'Contacts\ContactsController@addresses');
-                Route::post('{communication_contacts}/addresses ', 'Contacts\ContactsController@saveAddresses');
+                Route::get('{communication_contacts}/tags', 'Contacts\ContactsController@tags');
+                Route::post('{communication_contacts}/tags', 'Contacts\ContactsController@saveTags');
+                Route::get('{communication_contacts}/addresses', 'Contacts\ContactsController@addresses');
+                Route::post('{communication_contacts}/addresses', 'Contacts\ContactsController@saveAddresses');
 
                 Route::get('/{communication_contacts}/{subObjects}', 'Contacts\ContactsController@relatedObjects');
                 Route::get('/{communication_contacts}', 'Contacts\ContactsController@show');
@@ -133,10 +133,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'Bots\BotsController@index');
                 Route::get('/actions', 'Bots\BotsController@getActions');
 
-                Route::get('{communication_bots}/tags ', 'Bots\BotsController@tags');
-                Route::post('{communication_bots}/tags ', 'Bots\BotsController@saveTags');
-                Route::get('{communication_bots}/addresses ', 'Bots\BotsController@addresses');
-                Route::post('{communication_bots}/addresses ', 'Bots\BotsController@saveAddresses');
+                Route::get('{communication_bots}/tags', 'Bots\BotsController@tags');
+                Route::post('{communication_bots}/tags', 'Bots\BotsController@saveTags');
+                Route::get('{communication_bots}/addresses', 'Bots\BotsController@addresses');
+                Route::post('{communication_bots}/addresses', 'Bots\BotsController@saveAddresses');
 
                 Route::get('/{communication_bots}/{subObjects}', 'Bots\BotsController@relatedObjects');
                 Route::get('/{communication_bots}', 'Bots\BotsController@show');
@@ -154,10 +154,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'Threads\ThreadsController@index');
                 Route::get('/actions', 'Threads\ThreadsController@getActions');
 
-                Route::get('{communication_threads}/tags ', 'Threads\ThreadsController@tags');
-                Route::post('{communication_threads}/tags ', 'Threads\ThreadsController@saveTags');
-                Route::get('{communication_threads}/addresses ', 'Threads\ThreadsController@addresses');
-                Route::post('{communication_threads}/addresses ', 'Threads\ThreadsController@saveAddresses');
+                Route::get('{communication_threads}/tags', 'Threads\ThreadsController@tags');
+                Route::post('{communication_threads}/tags', 'Threads\ThreadsController@saveTags');
+                Route::get('{communication_threads}/addresses', 'Threads\ThreadsController@addresses');
+                Route::post('{communication_threads}/addresses', 'Threads\ThreadsController@saveAddresses');
 
                 Route::get('/{communication_threads}/{subObjects}', 'Threads\ThreadsController@relatedObjects');
                 Route::get('/{communication_threads}', 'Threads\ThreadsController@show');
@@ -175,10 +175,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'ThreadAssignments\ThreadAssignmentsController@index');
                 Route::get('/actions', 'ThreadAssignments\ThreadAssignmentsController@getActions');
 
-                Route::get('{communication_thread_assignments}/tags ', 'ThreadAssignments\ThreadAssignmentsController@tags');
-                Route::post('{communication_thread_assignments}/tags ', 'ThreadAssignments\ThreadAssignmentsController@saveTags');
-                Route::get('{communication_thread_assignments}/addresses ', 'ThreadAssignments\ThreadAssignmentsController@addresses');
-                Route::post('{communication_thread_assignments}/addresses ', 'ThreadAssignments\ThreadAssignmentsController@saveAddresses');
+                Route::get('{communication_thread_assignments}/tags', 'ThreadAssignments\ThreadAssignmentsController@tags');
+                Route::post('{communication_thread_assignments}/tags', 'ThreadAssignments\ThreadAssignmentsController@saveTags');
+                Route::get('{communication_thread_assignments}/addresses', 'ThreadAssignments\ThreadAssignmentsController@addresses');
+                Route::post('{communication_thread_assignments}/addresses', 'ThreadAssignments\ThreadAssignmentsController@saveAddresses');
 
                 Route::get('/{communication_thread_assignments}/{subObjects}', 'ThreadAssignments\ThreadAssignmentsController@relatedObjects');
                 Route::get('/{communication_thread_assignments}', 'ThreadAssignments\ThreadAssignmentsController@show');
@@ -196,10 +196,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'Messages\MessagesController@index');
                 Route::get('/actions', 'Messages\MessagesController@getActions');
 
-                Route::get('{communication_messages}/tags ', 'Messages\MessagesController@tags');
-                Route::post('{communication_messages}/tags ', 'Messages\MessagesController@saveTags');
-                Route::get('{communication_messages}/addresses ', 'Messages\MessagesController@addresses');
-                Route::post('{communication_messages}/addresses ', 'Messages\MessagesController@saveAddresses');
+                Route::get('{communication_messages}/tags', 'Messages\MessagesController@tags');
+                Route::post('{communication_messages}/tags', 'Messages\MessagesController@saveTags');
+                Route::get('{communication_messages}/addresses', 'Messages\MessagesController@addresses');
+                Route::post('{communication_messages}/addresses', 'Messages\MessagesController@saveAddresses');
 
                 Route::get('/{communication_messages}/{subObjects}', 'Messages\MessagesController@relatedObjects');
                 Route::get('/{communication_messages}', 'Messages\MessagesController@show');
@@ -217,10 +217,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'MessageEvents\MessageEventsController@index');
                 Route::get('/actions', 'MessageEvents\MessageEventsController@getActions');
 
-                Route::get('{communication_message_events}/tags ', 'MessageEvents\MessageEventsController@tags');
-                Route::post('{communication_message_events}/tags ', 'MessageEvents\MessageEventsController@saveTags');
-                Route::get('{communication_message_events}/addresses ', 'MessageEvents\MessageEventsController@addresses');
-                Route::post('{communication_message_events}/addresses ', 'MessageEvents\MessageEventsController@saveAddresses');
+                Route::get('{communication_message_events}/tags', 'MessageEvents\MessageEventsController@tags');
+                Route::post('{communication_message_events}/tags', 'MessageEvents\MessageEventsController@saveTags');
+                Route::get('{communication_message_events}/addresses', 'MessageEvents\MessageEventsController@addresses');
+                Route::post('{communication_message_events}/addresses', 'MessageEvents\MessageEventsController@saveAddresses');
 
                 Route::get('/{communication_message_events}/{subObjects}', 'MessageEvents\MessageEventsController@relatedObjects');
                 Route::get('/{communication_message_events}', 'MessageEvents\MessageEventsController@show');
@@ -238,10 +238,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'Unsubscribes\UnsubscribesController@index');
                 Route::get('/actions', 'Unsubscribes\UnsubscribesController@getActions');
 
-                Route::get('{communication_unsubscribes}/tags ', 'Unsubscribes\UnsubscribesController@tags');
-                Route::post('{communication_unsubscribes}/tags ', 'Unsubscribes\UnsubscribesController@saveTags');
-                Route::get('{communication_unsubscribes}/addresses ', 'Unsubscribes\UnsubscribesController@addresses');
-                Route::post('{communication_unsubscribes}/addresses ', 'Unsubscribes\UnsubscribesController@saveAddresses');
+                Route::get('{communication_unsubscribes}/tags', 'Unsubscribes\UnsubscribesController@tags');
+                Route::post('{communication_unsubscribes}/tags', 'Unsubscribes\UnsubscribesController@saveTags');
+                Route::get('{communication_unsubscribes}/addresses', 'Unsubscribes\UnsubscribesController@addresses');
+                Route::post('{communication_unsubscribes}/addresses', 'Unsubscribes\UnsubscribesController@saveAddresses');
 
                 Route::get('/{communication_unsubscribes}/{subObjects}', 'Unsubscribes\UnsubscribesController@relatedObjects');
                 Route::get('/{communication_unsubscribes}', 'Unsubscribes\UnsubscribesController@show');
@@ -261,10 +261,10 @@ Route::prefix('communication')->group(
                 //  Above the wildcard GETs, otherwise it is treated as a uuid
                 Route::get('/unread-count', 'Notifications\NotificationsController@unreadCount');
 
-                Route::get('{communication_notifications}/tags ', 'Notifications\NotificationsController@tags');
-                Route::post('{communication_notifications}/tags ', 'Notifications\NotificationsController@saveTags');
-                Route::get('{communication_notifications}/addresses ', 'Notifications\NotificationsController@addresses');
-                Route::post('{communication_notifications}/addresses ', 'Notifications\NotificationsController@saveAddresses');
+                Route::get('{communication_notifications}/tags', 'Notifications\NotificationsController@tags');
+                Route::post('{communication_notifications}/tags', 'Notifications\NotificationsController@saveTags');
+                Route::get('{communication_notifications}/addresses', 'Notifications\NotificationsController@addresses');
+                Route::post('{communication_notifications}/addresses', 'Notifications\NotificationsController@saveAddresses');
 
                 Route::get('/{communication_notifications}/{subObjects}', 'Notifications\NotificationsController@relatedObjects');
                 Route::get('/{communication_notifications}', 'Notifications\NotificationsController@show');
@@ -285,10 +285,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'Remindables\RemindablesController@index');
                 Route::get('/actions', 'Remindables\RemindablesController@getActions');
 
-                Route::get('{communication_remindables}/tags ', 'Remindables\RemindablesController@tags');
-                Route::post('{communication_remindables}/tags ', 'Remindables\RemindablesController@saveTags');
-                Route::get('{communication_remindables}/addresses ', 'Remindables\RemindablesController@addresses');
-                Route::post('{communication_remindables}/addresses ', 'Remindables\RemindablesController@saveAddresses');
+                Route::get('{communication_remindables}/tags', 'Remindables\RemindablesController@tags');
+                Route::post('{communication_remindables}/tags', 'Remindables\RemindablesController@saveTags');
+                Route::get('{communication_remindables}/addresses', 'Remindables\RemindablesController@addresses');
+                Route::post('{communication_remindables}/addresses', 'Remindables\RemindablesController@saveAddresses');
 
                 Route::get('/{communication_remindables}/{subObjects}', 'Remindables\RemindablesController@relatedObjects');
                 Route::get('/{communication_remindables}', 'Remindables\RemindablesController@show');
@@ -306,10 +306,10 @@ Route::prefix('communication')->group(
                 Route::get('/', 'UserPreferences\UserPreferencesController@index');
                 Route::get('/actions', 'UserPreferences\UserPreferencesController@getActions');
 
-                Route::get('{communication_user_preferences}/tags ', 'UserPreferences\UserPreferencesController@tags');
-                Route::post('{communication_user_preferences}/tags ', 'UserPreferences\UserPreferencesController@saveTags');
-                Route::get('{communication_user_preferences}/addresses ', 'UserPreferences\UserPreferencesController@addresses');
-                Route::post('{communication_user_preferences}/addresses ', 'UserPreferences\UserPreferencesController@saveAddresses');
+                Route::get('{communication_user_preferences}/tags', 'UserPreferences\UserPreferencesController@tags');
+                Route::post('{communication_user_preferences}/tags', 'UserPreferences\UserPreferencesController@saveTags');
+                Route::get('{communication_user_preferences}/addresses', 'UserPreferences\UserPreferencesController@addresses');
+                Route::post('{communication_user_preferences}/addresses', 'UserPreferences\UserPreferencesController@saveAddresses');
 
                 Route::get('/{communication_user_preferences}/{subObjects}', 'UserPreferences\UserPreferencesController@relatedObjects');
                 Route::get('/{communication_user_preferences}', 'UserPreferences\UserPreferencesController@show');
