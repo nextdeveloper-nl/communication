@@ -13,6 +13,7 @@ use NextDeveloper\Commons\Database\Models\ExternalServices;
 use NextDeveloper\Commons\Helpers\GoogleWorkspaceHelper;
 use NextDeveloper\Communication\Database\Models\Channels;
 use NextDeveloper\Communication\Exceptions\TokenRefreshedException;
+use NextDeveloper\Communication\Helpers\EmailAttachments;
 
 /**
  * Gmail / Google Workspace channel implementation.
@@ -33,6 +34,9 @@ use NextDeveloper\Communication\Exceptions\TokenRefreshedException;
  *   client_id     (required) — OAuth2 app client ID
  *   client_secret (required) — OAuth2 app client secret
  *
+ * Message: to, subject, message (HTML), cc (list) and attachments (list of filename / content /
+ * mime_type, see EmailAttachments).
+ *
  * Token lifecycle: the full credentials array (including expiry metadata) is passed
  * to Google_Client. When the access token is expired, it is refreshed automatically
  * and the new credentials are persisted back to the channel record.
@@ -40,6 +44,9 @@ use NextDeveloper\Communication\Exceptions\TokenRefreshedException;
 class Gmail implements ChannelAbstract, VerifiableChannel
 {
     public const NAME = 'gmail';
+
+    /** Largest total attachment size sent; Gmail caps the whole raw message at 35 MB. */
+    public const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024;
 
     public const FIELDS = [
         'access_token'          => 'required',
@@ -194,12 +201,22 @@ class Gmail implements ChannelAbstract, VerifiableChannel
 
     private function doSend(mixed $message): void
     {
-        $to      = $message['to'] ?? null;
-        $subject = $message['subject'] ?? '(no subject)';
-        $body    = $message['message'] ?? $message['body'] ?? '';
-        $cc      = array_filter((array) ($message['cc'] ?? []));
+        $to          = EmailAttachments::recipients($message['to'] ?? null);
+        $subject     = $message['subject'] ?? '(no subject)';
+        $body        = $message['message'] ?? $message['body'] ?? '';
+        $cc          = array_values(array_filter((array) ($message['cc'] ?? [])));
+        $attachments = EmailAttachments::normalize($message['attachments'] ?? []);
 
-        $raw = $this->buildRaw($to, $subject, $body, $this->fromAddress, $cc);
+        if (empty($to)) {
+            throw new InvalidArgumentException(__METHOD__ . ': Missing recipient.');
+        }
+
+        //  Gmail refuses messages over 35 MB raw; base64 grows the files by a third
+        if (EmailAttachments::totalBytes($attachments) > self::MAX_ATTACHMENT_BYTES) {
+            throw new InvalidArgumentException(__METHOD__ . ': The attachments are larger than Gmail accepts (25 MB).');
+        }
+
+        $raw = EmailAttachments::buildMime($this->fromAddress, implode(', ', $to), $subject, $body, $cc, $attachments);
 
         $gmailMessage = new Google_Service_Gmail_Message();
         $gmailMessage->setRaw(rtrim(strtr(base64_encode($raw), '+/', '-_'), '='));
@@ -351,23 +368,5 @@ class Gmail implements ChannelAbstract, VerifiableChannel
         }
 
         return true;
-    }
-
-    private function buildRaw(string $to, string $subject, string $body, string $from, array $cc = []): string
-    {
-        $headers  = "From: {$from}\r\n";
-        $headers .= "To: {$to}\r\n";
-
-        if (!empty($cc)) {
-            $headers .= 'Cc: ' . implode(', ', $cc) . "\r\n";
-        }
-
-        $headers .= "Subject: =?UTF-8?B?" . base64_encode($subject) . "?=\r\n";
-        $headers .= "MIME-Version: 1.0\r\n";
-        $headers .= "Content-Type: text/html; charset=utf-8\r\n";
-        $headers .= "Content-Transfer-Encoding: base64\r\n\r\n";
-        $headers .= base64_encode($body);
-
-        return $headers;
     }
 }

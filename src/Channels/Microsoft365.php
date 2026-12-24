@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
 use NextDeveloper\Commons\Database\Models\ExternalServices;
 use NextDeveloper\Communication\Database\Models\Channels;
+use NextDeveloper\Communication\Helpers\EmailAttachments;
 
 /**
  * Microsoft 365 / Outlook channel implementation (Microsoft Graph /me/sendMail, delegated Mail.Send).
@@ -18,6 +19,9 @@ use NextDeveloper\Communication\Database\Models\Channels;
  *                                      source of truth for the tokens: Microsoft rotates the refresh token on every
  *                                      refresh, so a copy in the channel credentials would go stale after one use.
  *   max_emails_per_hour   (optional)
+ *
+ * Message: to, subject, message (HTML), cc (list) and attachments (list of filename / content / mime_type, see
+ * EmailAttachments; sent inline as fileAttachment, at most MAX_ATTACHMENT_BYTES in total).
  *
  * OAuth app credentials come from services.microsoft.* (client_id, client_secret, tenant).
  */
@@ -31,6 +35,9 @@ class Microsoft365 implements ChannelAbstract, VerifiableChannel
         'external_service_uuid' => 'required',
         'max_emails_per_hour'   => 'nullable',
     ];
+
+    /** Largest total attachment size sent inline: base64 grows it by a third and Graph caps the request at 4 MB. */
+    public const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
 
     private const GRAPH_SEND_URL = 'https://graph.microsoft.com/v1.0/me/sendMail';
 
@@ -65,20 +72,27 @@ class Microsoft365 implements ChannelAbstract, VerifiableChannel
 
     public function send(mixed $message): void
     {
-        $to      = $message['to'] ?? null;
+        $to      = EmailAttachments::recipients($message['to'] ?? null);
         $subject = $message['subject'] ?? '(no subject)';
         $body    = $message['message'] ?? $message['body'] ?? '';
         $cc      = array_filter((array) ($message['cc'] ?? []));
+        $files   = EmailAttachments::normalize($message['attachments'] ?? []);
 
-        if (!$to) {
+        if (empty($to)) {
             throw new InvalidArgumentException(__METHOD__ . ': Missing recipient.');
+        }
+
+        //  /me/sendMail takes the files inline (base64) and refuses requests over 4 MB; larger files need an upload
+        //  session on a draft, which this channel does not do
+        if (EmailAttachments::totalBytes($files) > self::MAX_ATTACHMENT_BYTES) {
+            throw new InvalidArgumentException(__METHOD__ . ': The attachments are larger than Microsoft 365 accepts in one email (3 MB).');
         }
 
         $payload = [
             'message' => [
                 'subject'      => $subject,
                 'body'         => ['contentType' => 'HTML', 'content' => $body],
-                'toRecipients' => [['emailAddress' => ['address' => $to]]],
+                'toRecipients' => array_map(fn ($address) => ['emailAddress' => ['address' => $address]], $to),
             ],
             'saveToSentItems' => true,
         ];
@@ -88,6 +102,15 @@ class Microsoft365 implements ChannelAbstract, VerifiableChannel
                 fn ($address) => ['emailAddress' => ['address' => $address]],
                 array_values($cc)
             );
+        }
+
+        if (!empty($files)) {
+            $payload['message']['attachments'] = array_map(fn (array $file) => [
+                '@odata.type'  => '#microsoft.graph.fileAttachment',
+                'name'         => $file['filename'],
+                'contentType'  => $file['mime_type'],
+                'contentBytes' => base64_encode($file['content']),
+            ], $files);
         }
 
         try {
