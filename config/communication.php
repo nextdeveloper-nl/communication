@@ -20,7 +20,7 @@ return [
     ],
     'labeling'  =>  [
         'logo'      =>  'https://plusclouds.com/assets/frontend/images/logos/plusclouds-logo.png',
-        'unsubscribe'    =>  'You dont want to get these emails ? <a href="https://plusclouds.com/unsubscribe">Unsubscribe</a>'
+        'unsubscribe'    =>  'Don\'t want to receive these emails? <a href="https://plusclouds.com/unsubscribe">Unsubscribe</a>'
     ],
     'scopes'    =>  [
         'global' => [
